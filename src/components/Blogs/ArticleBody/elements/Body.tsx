@@ -38,7 +38,7 @@ function getTextContent(node: Element): string {
 
 const getAuthorInfo = (author: any) => {
     if (!author || typeof author === 'string') {
-        return { name: 'Unknown Author', photo: defaultImg };
+        return { name: 'Unknown Author', photo: defaultImg, designation: '', description: '', isKnown: false };
     }
 
     let photoUrl: any = defaultImg;
@@ -53,7 +53,10 @@ const getAuthorInfo = (author: any) => {
 
     return {
         name: author.name || 'Unknown Author',
-        photo: photoUrl
+        photo: photoUrl,
+        designation: (author.designation || '').trim(),
+        description: (author.description || '').trim(),
+        isKnown: Boolean(author.name)
     };
 };
 
@@ -223,6 +226,38 @@ const Body = ({ singleArticle }: any) => {
                         title={article.internalSection.title}
                         value={article.internalSection.value}
                     />
+                </div>
+            )}
+
+            {/* Author Section */}
+            {author.isKnown && (
+                <div className="mt-8 relative bg-[linear-gradient(135deg,#f5f3ff_0%,#eef2ff_50%,#e0e7ff_100%)] border border-slate-100 rounded-3xl overflow-hidden p-6 md:p-8">
+                    <div className="absolute top-0 right-0 w-[18rem] h-[18rem] bg-indigo-200/20 rounded-full blur-3xl -translate-y-1/3 translate-x-1/3 pointer-events-none" />
+                    <div className="relative z-10 flex flex-col items-center text-center sm:flex-row sm:items-start sm:text-left gap-5">
+                        <div className="relative w-20 h-20 rounded-full overflow-hidden border-2 border-white shadow-md bg-white flex-shrink-0">
+                            <Image
+                                src={typeof author.photo === 'string' ? author.photo : author.photo.src || defaultImg}
+                                fill
+                                sizes="80px"
+                                className="object-cover"
+                                alt={author.name}
+                            />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                            <span className="text-[10px] text-indigo-500 font-bold uppercase tracking-wider block">Written by</span>
+                            <h3 className="text-base md:text-lg font-black text-slate-800 tracking-tight leading-tight mt-1 break-words">
+                                {author.name}
+                            </h3>
+                            {author.designation && (
+                                <p className="text-xs font-bold text-slate-500 mt-1">{author.designation}</p>
+                            )}
+                            {author.description && author.description !== author.designation && (
+                                <p className="text-slate-600 text-xs md:text-sm leading-relaxed font-medium mt-3">
+                                    {author.description}
+                                </p>
+                            )}
+                        </div>
+                    </div>
                 </div>
             )}
         </div>

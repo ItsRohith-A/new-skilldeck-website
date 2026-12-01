@@ -37,7 +37,12 @@ async function loadEventTypes(filter?: URLSearchParams): Promise<PublicEventType
   const qs = filter?.toString();
   try {
     const res = await fetchFromBackend(`/booking/event-types${qs ? `?${qs}` : ""}`, { next: { revalidate: 60 }, skipPurge: true });
-    if (!res.ok) return null; // booking off, a bad filter, or the key lacks booking access
+    if (!res.ok) {
+      // booking off, a bad filter, or the key lacks booking access: the reason goes to the server log
+      const body = await res.text().catch(() => "");
+      console.error(`[booking] meeting types failed to load: HTTP ${res.status} ${body.slice(0, 300)}`);
+      return null;
+    }
     return ((await res.json()).eventTypes ?? []) as PublicEventType[];
   } catch (err) {
     console.error("[booking] meeting types failed to load", err);
