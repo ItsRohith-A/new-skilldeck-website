@@ -176,12 +176,15 @@ export default async function CategoryPage({ params }: PageProps) {
                     }]} />
                 )}
 
+                {/* INTERNAL-LINKS-DISABLED: internal links hidden for now. See docs/internal-links-disabled.md
                 {category.internalSection?.value && (
                     <Accordion items={[{
                         title: category.internalSection.title || "Internal Section",
                         value: category.internalSection.value
                     }]} />
                 )}
+                */}
+                <Accordion items={[{ title: category.internalSection?.title || "Related Links", value: "" }]} />
 
                 <CategoryContact />
             </main>

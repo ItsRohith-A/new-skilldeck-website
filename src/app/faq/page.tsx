@@ -2,10 +2,12 @@ import MainNav from "@/components/shared/Navbar";
 import Footer from "@/components/shared/Footer";
 import FaqClient from "@/components/Faq/FaqClient";
 import CourseAccordionSection from "@/components/category/courses/overview/CourseAccordionSection";
-import CourseRelatedLinks from "@/components/category/courses/overview/CourseRelatedLinks";
+// INTERNAL-LINKS-DISABLED: restore with the internal links. See docs/internal-links-disabled.md
+// import CourseRelatedLinks from "@/components/category/courses/overview/CourseRelatedLinks";
 import { fetchFaqPage } from "@/lib/faqs";
 import { env } from "@/lib/env";
 import type { Metadata } from 'next';
+import RelatedLinksPlaceholder from "@/components/category/courses/overview/RelatedLinksPlaceholder";
 
 export const revalidate = false; // Pure On-Demand ISR: purged by the CMS "faqs" revalidation
 
@@ -82,7 +84,9 @@ export default async function FaqPage() {
                     categories={categories}
                     seoSections={
                         // Same SEO blocks as service and blog pages: "SEO Rich Content" then "SEO Internal section".
-                        (seo?.bottomSection?.value || seo?.internalSection?.value) ? (
+                        // INTERNAL-LINKS-DISABLED: always rendered while the empty related-links block stands in. Was:
+                        // (seo?.bottomSection?.value || seo?.internalSection?.value) ? (
+                        true ? (
                             <div className="container mx-auto max-w-6xl px-4 lg:px-0 pb-12 md:pb-16 space-y-6">
                                 {seo?.bottomSection?.value && (
                                     <CourseAccordionSection
@@ -90,12 +94,15 @@ export default async function FaqPage() {
                                         value={seo.bottomSection.value}
                                     />
                                 )}
+                                {/* INTERNAL-LINKS-DISABLED: internal links hidden for now. See docs/internal-links-disabled.md
                                 {seo?.internalSection?.value && (
                                     <CourseRelatedLinks
                                         title={seo.internalSection.title || ""}
                                         value={seo.internalSection.value}
                                     />
                                 )}
+                                */}
+                                <RelatedLinksPlaceholder title={seo?.internalSection?.title} />
                             </div>
                         ) : null
                     }

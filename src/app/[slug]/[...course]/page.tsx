@@ -4,7 +4,8 @@ import CourseOverview from "@/components/category/courses/overview/CourseOvervie
 // City URLs render the shared course body client-side, behind a user gesture,
 // so only what is unique to the location lands in their HTML.
 import CourseOverviewGated from "@/components/category/courses/overview/CourseOverviewGated";
-import CourseRelatedLinks from "@/components/category/courses/overview/CourseRelatedLinks";
+// INTERNAL-LINKS-DISABLED: restore with the internal links. See docs/internal-links-disabled.md
+// import CourseRelatedLinks from "@/components/category/courses/overview/CourseRelatedLinks";
 import TopPartnersSection from "@/components/category/courses/overview/TopPartnersClientWrapper";
 import Footer from "@/components/shared/Footer";
 import MainNav from "@/components/shared/Navbar";
@@ -16,6 +17,7 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 import { redirectOrNotFound } from "@/lib/redirects";
 import { buildCanonical } from "@/lib/canonical";
+import RelatedLinksPlaceholder from "@/components/category/courses/overview/RelatedLinksPlaceholder";
 
 const STATIC_ASSET_PATTERNS = [
     /^\/_next\//,
@@ -342,7 +344,9 @@ export default async function CoursePage({
                         />
                     )}
                     <div className="container mx-auto px-4 lg:px-0 pb-16 space-y-12">
-                        {(course.bottomSection?.value || course.internalSection?.value) && (
+                        {/* INTERNAL-LINKS-DISABLED: always rendered while the empty related-links block stands in. Was:
+                            (course.bottomSection?.value || course.internalSection?.value) && ( */}
+                        {(
                             <div className="space-y-6">
                                 {course.bottomSection?.value && (
                                     <CourseAccordionSection
@@ -350,12 +354,15 @@ export default async function CoursePage({
                                         value={course.bottomSection.value}
                                     />
                                 )}
+                                {/* INTERNAL-LINKS-DISABLED: internal links hidden for now. See docs/internal-links-disabled.md
                                 {course.internalSection?.value && (
                                     <CourseRelatedLinks
                                         title={course.internalSection.title}
                                         value={course.internalSection.value}
                                     />
                                 )}
+                                */}
+                                <RelatedLinksPlaceholder title={course.internalSection?.title} />
                             </div>
                         )}
                     </div>

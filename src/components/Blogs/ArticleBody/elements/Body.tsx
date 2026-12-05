@@ -1,5 +1,6 @@
 import CourseAccordionSection from '@/components/category/courses/overview/CourseAccordionSection';
-import CourseRelatedLinks from '@/components/category/courses/overview/CourseRelatedLinks';
+// INTERNAL-LINKS-DISABLED: restore with the internal links. See docs/internal-links-disabled.md
+// import CourseRelatedLinks from '@/components/category/courses/overview/CourseRelatedLinks';
 import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import parse, { Element, HTMLReactParserOptions, Text } from 'html-react-parser';
 import DOMPurify from "@/lib/dompurify";
@@ -9,6 +10,7 @@ import React from 'react';
 import defaultImg from '../../../../../public/blogs/defaultProfile.png';
 import BlogScheduleTable from './BlogRegistry/BlogScheduleTable';
 import CompactCourseGrid from './BlogRegistry/CompactCourseGrid';
+import RelatedLinksPlaceholder from "@/components/category/courses/overview/RelatedLinksPlaceholder";
 
 const COMPONENT_REGISTRY: Record<string, React.ComponentType<any>> = {
     'course-cards': CompactCourseGrid,
@@ -220,6 +222,7 @@ const Body = ({ singleArticle }: any) => {
             )}
 
             {/* Internal Section (Related Links) */}
+            {/* INTERNAL-LINKS-DISABLED: internal links hidden for now. See docs/internal-links-disabled.md
             {article?.internalSection?.value && (
                 <div className="mt-4">
                     <CourseRelatedLinks
@@ -228,6 +231,8 @@ const Body = ({ singleArticle }: any) => {
                     />
                 </div>
             )}
+            */}
+            <div className="mt-4"><RelatedLinksPlaceholder title={article?.internalSection?.title} /></div>
 
             {/* Author Section */}
             {author.isKnown && (
