@@ -7,8 +7,11 @@ import { Metadata } from 'next';
 import { Suspense } from 'react';
 
 import BlogGridSkeleton from "@/components/Blogs/CategoryAndBlogsListing/elements/BlogGridSkeleton";
-import CourseRelatedLinks from "@/components/category/courses/overview/CourseRelatedLinks";
-import { getCityContentByPath } from "@/lib/seo-registry";
+// INTERNAL-LINKS-DISABLED: restore with the internal links. See docs/internal-links-disabled.md
+// import CourseRelatedLinks from "@/components/category/courses/overview/CourseRelatedLinks";
+// INTERNAL-LINKS-DISABLED: restore with the internal links. See docs/internal-links-disabled.md
+// import { getCityContentByPath } from "@/lib/seo-registry";
+import RelatedLinksPlaceholder from "@/components/category/courses/overview/RelatedLinksPlaceholder";
 
 export const revalidate = false; // Pure On-Demand ISR: cached permanently on Edge CDN until webhook purge
 
@@ -39,7 +42,8 @@ export default async function BlogPage() {
         fetchAggregatedBlogs({ page: 1, limit: 100 }, pageUrl)
     ]);
 
-    const cityContent = getCityContentByPath('/blog');
+    // INTERNAL-LINKS-DISABLED: hardcoded links from lib/seo-registry.tsx. See docs/internal-links-disabled.md
+    // const cityContent = getCityContentByPath('/blog');
 
     return (
         <>
@@ -53,11 +57,14 @@ export default async function BlogPage() {
                     partnerBlogs={partnerBlogs.data || []}
                 />
             </Suspense>
+            {/* INTERNAL-LINKS-DISABLED: internal links hidden for now. See docs/internal-links-disabled.md
             {cityContent && (
                 <div className="container mx-auto px-4 lg:px-0 pb-16">
                     <CourseRelatedLinks title="Related Links" value={cityContent} />
                 </div>
             )}
+            */}
+            <div className="container mx-auto px-4 lg:px-0 pb-16"><RelatedLinksPlaceholder title="Related Links" /></div>
             <Footer />
         </>
     );

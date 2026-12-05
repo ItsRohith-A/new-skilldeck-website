@@ -5,7 +5,8 @@ import { fetchFromBackend } from "@/lib/apiProxy";
 import { env } from "@/lib/env";
 import MainNav from "@/components/shared/Navbar";
 import Footer from "@/components/shared/Footer";
-import CourseRelatedLinks from "@/components/category/courses/overview/CourseRelatedLinks";
+// INTERNAL-LINKS-DISABLED: restore with the internal links. See docs/internal-links-disabled.md
+// import CourseRelatedLinks from "@/components/category/courses/overview/CourseRelatedLinks";
 import CourseAccordionSection from "@/components/category/courses/overview/CourseAccordionSection";
 import { fetchPlans } from "@/lib/plans";
 import { getAllServices, getServicesCategories } from "@/lib/services";
@@ -27,6 +28,7 @@ import ServicesGrid from "@/components/Home/elements/ServicesGrid";
 import CourseSectionsNav, { SectionLink } from "@/components/category/courses/overview/CourseSectionsNav";
 import PricingSection from "@/components/Pricing/PricingSection";
 import ServicePatternLinks from "@/components/services/ServicePatternLinks";
+import RelatedLinksPlaceholder from "@/components/category/courses/overview/RelatedLinksPlaceholder";
 
 export const revalidate = false; // Pure On-Demand ISR: cached permanently on Edge CDN until webhook purge
 
@@ -328,7 +330,9 @@ export default async function ServicePage({ params }: { params: Promise<ServiceP
                 </div>
 
                 {/* Bottom and Internal Sections */}
-                {(service.bottomSection?.value || service.internalSection?.value) && (
+                {/* INTERNAL-LINKS-DISABLED: always rendered while the empty related-links block stands in. Was:
+                    (service.bottomSection?.value || service.internalSection?.value) && ( */}
+                {(
                     <div className="container mx-auto px-4 lg:px-0 pb-12 md:pb-16 2xl:pb-20 space-y-6">
                         {service.bottomSection?.value && (
                             <CourseAccordionSection
@@ -336,12 +340,15 @@ export default async function ServicePage({ params }: { params: Promise<ServiceP
                                 value={service.bottomSection.value || ""}
                             />
                         )}
+                        {/* INTERNAL-LINKS-DISABLED: internal links hidden for now. See docs/internal-links-disabled.md
                         {service.internalSection?.value && (
                             <CourseRelatedLinks
                                 title={service.internalSection.title || ""}
                                 value={service.internalSection.value || ""}
                             />
                         )}
+                        */}
+                        <RelatedLinksPlaceholder title={service.internalSection?.title} />
                     </div>
                 )}
                 </main>

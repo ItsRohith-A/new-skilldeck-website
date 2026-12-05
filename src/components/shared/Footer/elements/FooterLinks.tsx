@@ -34,17 +34,17 @@ const FooterLinks = ({ columns = [] }: FooterLinksProps) => {
     );
 
     const FooterSection = ({ title, children, className = "" }: { title: string, children: React.ReactNode, className?: string }) => (
-        <div className={cn("border-b border-slate-200 md:border-0", className)}>
+        <div className={cn("border-b border-white/10 md:border-0", className)}>
             <button
                 onClick={() => toggleSection(title)}
                 aria-label={`Toggle ${title} section`}
                 aria-expanded={openSection === title}
                 className="w-full flex items-center justify-between md:cursor-default group py-3 md:py-0"
             >
-                <h3 className="text-[11px] uppercase tracking-[0.15em] font-bold text-brand-dark mb-0 md:mb-5">{title}</h3>
+                <h3 className="text-sm font-semibold text-white mb-0 md:mb-4">{title}</h3>
                 <ChevronDown
                     className={cn(
-                        "w-4 h-4 text-slate-400 transition-transform duration-300 md:hidden",
+                        "w-4 h-4 text-slate-500 transition-transform duration-300 md:hidden",
                         openSection === title ? "rotate-180" : ""
                     )}
                 />
@@ -75,7 +75,7 @@ const FooterLinks = ({ columns = [] }: FooterLinksProps) => {
             {linkColumns.map((col, idx) => (
                 <FooterSection key={`${col.title}-${idx}`} title={col.title}>
                     {col.links && col.links.length > 0 && (
-                        <ul className="space-y-2.5">
+                        <ul className="space-y-0.5">
                             {col.links.map((link, linkIdx) => (
                                 <li key={`${link.label}-${linkIdx}`}>
                                     {/* A CMS row with no URL is not a link — render the label rather
@@ -87,19 +87,19 @@ const FooterLinks = ({ columns = [] }: FooterLinksProps) => {
                                             // every footer link starved the pages they
                                             // point at of sitewide internal links.
                                             rel={isExternalUrl(link.url) ? "nofollow noopener" : undefined}
-                                            className="text-sm text-brand-muted hover:text-brand-primary transition-colors"
+                                            className="inline-block py-1.5 text-sm text-slate-400 transition-colors duration-200 hover:text-white"
                                         >
                                             {link.label}
                                         </Link>
                                     ) : (
-                                        <span className="text-sm text-brand-muted">{link.label}</span>
+                                        <span className="inline-block py-1.5 text-sm text-slate-400">{link.label}</span>
                                     )}
                                 </li>
                             ))}
                         </ul>
                     )}
                     {col.content && (
-                        <p className="text-sm text-brand-muted leading-relaxed">
+                        <p className="text-sm text-slate-400 leading-relaxed">
                             {col.content}
                         </p>
                     )}

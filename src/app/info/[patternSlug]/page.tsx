@@ -14,7 +14,8 @@ import PatternSidebar from '@/components/patterns/PatternSidebar';
 import CourseOverviewGated from '@/components/category/courses/overview/CourseOverviewGated';
 import PatternServiceSections from '@/components/patterns/PatternServiceSections';
 import CourseFAQ from '@/components/category/courses/overview/CourseFAQ';
-import CourseRelatedLinks from '@/components/category/courses/overview/CourseRelatedLinks';
+// INTERNAL-LINKS-DISABLED: restore with the internal links. See docs/internal-links-disabled.md
+// import CourseRelatedLinks from '@/components/category/courses/overview/CourseRelatedLinks';
 import CourseAccordionSection from '@/components/category/courses/overview/CourseAccordionSection';
 import TopPartnersSection from "@/components/category/courses/overview/TopPartnersClientWrapper";
 import Footer from '@/components/shared/Footer';
@@ -24,6 +25,7 @@ import DOMPurify from "@/lib/dompurify";
 
 import { fetchFromBackend } from "@/lib/apiProxy";
 import { getAllPatterns } from "@/lib/patterns";
+import RelatedLinksPlaceholder from "@/components/category/courses/overview/RelatedLinksPlaceholder";
 
 /** Force rel="nofollow noreferrer" on every <a> tag in raw HTML */
 function injectNofollow(html: string): string {
@@ -298,7 +300,9 @@ export default async function PatternPage({ params }: { params: Promise<{ patter
                     </div>
                 )}
                 {/* Bottom & Internal Link Sections */}
-                {(internalSection?.value || bottomSection?.value) && (
+                {/* INTERNAL-LINKS-DISABLED: always rendered while the empty related-links block stands in. Was:
+                    (internalSection?.value || bottomSection?.value) && ( */}
+                {(
                     <div className="space-y-6 container mx-auto px-4 py-8">
                         {bottomSection?.value && (
                             <CourseAccordionSection
@@ -306,12 +310,15 @@ export default async function PatternPage({ params }: { params: Promise<{ patter
                                 value={injectNofollow(DOMPurify.sanitize(bottomSection.value))}
                             />
                         )}
+                        {/* INTERNAL-LINKS-DISABLED: internal links hidden for now. See docs/internal-links-disabled.md
                         {internalSection?.value && (
                             <CourseRelatedLinks
                                 title={internalSection.title}
                                 value={injectNofollow(DOMPurify.sanitize(internalSection.value))}
                             />
                         )}
+                        */}
+                        <RelatedLinksPlaceholder title={internalSection?.title} />
                     </div>
                 )}
             </main>
