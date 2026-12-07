@@ -61,8 +61,8 @@ export default function ServiceStrategyComponent({ strategy = {} }: ServiceStrat
 
                         {strategy.cta && (
                             <Button
-                                as={Link}
-                                href="/register"
+                                as="a"
+                                href="https://console.skilldeck.net/signup"
                                 variant="primary"
                                 className="rounded-full font-bold cursor-pointer"
                             >

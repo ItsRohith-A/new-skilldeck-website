@@ -43,13 +43,13 @@ const BlogSticky = () => {
             </div>
 
             <div className="pt-2">
-                <Link
-                    href="/register"
+                <a
+                    href="https://console.skilldeck.net/signup"
                     className="w-full inline-flex items-center justify-center gap-1.5 bg-[linear-gradient(125deg,rgba(92,63,250,1)_0%,rgba(203,59,149,1)_48%,rgba(254,106,27,1)_100%)] hover:shadow-lg hover:shadow-indigo-500/20 text-white font-extrabold text-[11px] py-2.5 px-3 rounded-xl transition-all duration-300"
                 >
                     <Send className="w-3 h-3" />
                     Try it free
-                </Link>
+                </a>
             </div>
         </div>
     );

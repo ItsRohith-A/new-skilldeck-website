@@ -188,7 +188,7 @@ function extractCourseSlug(pagePath: string): string | undefined {
 
     const nonCourseSections = ['services', 'service', 'checkout', 'trainer', 'trainers', 'corporate', 'info', 'pricing-plans', 'refer-and-earn', 'privacy-policy', 'refund-policy', 'terms-and-condition', 'blog', 'schedules', 'search', 'contact-us', 'courses', 'about-us',
         // Sections of this site that also have a second path segment but hold no course.
-        'companies', 'compare', 'register', 'careers', 'faq', 'pricing', 'sitemap-html', 'web-templates'];
+        'companies', 'compare', 'careers', 'faq', 'pricing', 'sitemap-html', 'web-templates'];
     if (segments.some(seg => nonCourseSections.includes(seg.toLowerCase()))) {
         return undefined;
     }

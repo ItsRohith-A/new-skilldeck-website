@@ -45,8 +45,8 @@ export default function HdHero() {
                         {/* Side by side row across all screens */}
                         <div className="flex flex-row flex-wrap items-center justify-center md:justify-start gap-2.5 sm:gap-3 mb-5">
                             <Button
-                                as={Link}
-                                href="/register"
+                                as="a"
+                                href="https://console.skilldeck.net/signup"
                                 variant="primary"
                                 size="md"
                                 className="rounded-xl font-bold text-xs sm:text-sm px-3.5 sm:px-5 h-11 flex items-center justify-center"

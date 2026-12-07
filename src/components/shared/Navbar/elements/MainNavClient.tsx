@@ -52,7 +52,7 @@ function MainNav({ isHidden, servicesCategories = [] }: Props) {
 
     const isBusinessPage = pathname.startsWith("/blog") ||
         pathname.startsWith("/companies") ||
-        (pathname !== "/" && !["/about-us", "/contact-us", "/register", "/careers", "/web-templates", "/services"].some(p => pathname.startsWith(p)));
+        (pathname !== "/" && !["/about-us", "/contact-us", "/careers", "/web-templates", "/services"].some(p => pathname.startsWith(p)));
 
     const ctaText = isBusinessPage ? "List your Institute" : "Try for free";
 
@@ -251,8 +251,8 @@ function MainNav({ isHidden, servicesCategories = [] }: Props) {
                             </div>
                             <div className="hidden lg:flex items-center">
                                 <Button
-                                    as={Link}
-                                    href="/register"
+                                    as="a"
+                                    href="https://console.skilldeck.net/signup"
                                     rel="nofollow"
                                     variant="primary"
                                     size="sm"

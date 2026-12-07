@@ -82,7 +82,7 @@ export default function PartnerAdvertiseWidget({ showAd, onClose }: PartnerAdver
                     </p>
                 </div>
                 <a
-                    href="/register"
+                    href="https://console.skilldeck.net/signup"
                     className="w-fit border border-blue-500/50 text-blue-300 hover:bg-blue-600 hover:text-white hover:border-blue-600 font-bold py-1.5 px-4 rounded-lg text-[10px] flex items-center gap-1.5 transition-all z-10"
                 >
                     <span>List Institute</span>
