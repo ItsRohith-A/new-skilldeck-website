@@ -53,6 +53,7 @@ const FooterCTA = () => {
                                 <a
                                     href="https://console.skilldeck.net/signup"
                                     rel="nofollow"
+                                    target="_blank"
                                     className="group relative inline-flex h-14 w-full items-center justify-center gap-2 overflow-hidden rounded-2xl bg-brand-gradient px-8 text-base font-semibold text-white shadow-[0_10px_30px_-8px_rgba(92,63,250,0.55)] transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary sm:w-auto"
                                 >
                                     {/* Sheen that sweeps across on hover */}

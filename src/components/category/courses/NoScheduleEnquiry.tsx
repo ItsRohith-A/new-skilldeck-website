@@ -55,7 +55,7 @@ export default function NoScheduleEnquiry({
 
             <p className="text-[11px] text-slate-500 text-center border-t border-slate-100 pt-3">
                 Run a training institute?{" "}
-                <a href="https://console.skilldeck.net/signup" className="font-semibold text-brand-primary hover:underline">
+                <a href="https://console.skilldeck.net/signup" rel="nofollow" target="_blank" className="font-semibold text-brand-primary hover:underline">
                     List your batches
                 </a>
             </p>

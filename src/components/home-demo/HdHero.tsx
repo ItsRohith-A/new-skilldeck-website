@@ -47,6 +47,7 @@ export default function HdHero() {
                             <Button
                                 as="a"
                                 href="https://console.skilldeck.net/signup"
+                                target="_blank" rel="nofollow"
                                 variant="primary"
                                 size="md"
                                 className="rounded-xl font-bold text-xs sm:text-sm px-3.5 sm:px-5 h-11 flex items-center justify-center"

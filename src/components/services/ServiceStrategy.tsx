@@ -64,6 +64,7 @@ export default function ServiceStrategyComponent({ strategy = {} }: ServiceStrat
                                 as="a"
                                 href="https://console.skilldeck.net/signup"
                                 variant="primary"
+                                target="_blank" rel="nofollow"
                                 className="rounded-full font-bold cursor-pointer"
                             >
                                 {strategy.cta}

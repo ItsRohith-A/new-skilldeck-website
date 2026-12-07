@@ -271,6 +271,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
                         as="a"
                         href="https://console.skilldeck.net/signup"
                         onClick={closeMenu}
+                        target="_blank"
                         variant="primary"
                         size="md"
                         className="w-full flex items-center justify-center gap-2"

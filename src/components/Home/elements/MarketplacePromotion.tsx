@@ -147,7 +147,7 @@ const MarketplacePromotion = () => {
 
                         <div className="flex justify-start md:justify-center lg:justify-start items-start gap-4 pt-0 lg:pt-4">
                             <a
-                                href="https://console.skilldeck.net/signup"
+                                href="https://console.skilldeck.net/signup" rel="nofollow" target="_blank"
                                 className="inline-flex items-center justify-center px-4 md:px-8 py-2 body-small font-semibold text-brand-muted transition-all duration-200 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 hover:border-slate-300 shadow-sm"
                             >
                                 Register as Provider

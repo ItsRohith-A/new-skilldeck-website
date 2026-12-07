@@ -25,6 +25,7 @@ export default function AboutHero() {
                 <div className="flex flex-col sm:flex-row justify-center gap-4">
                     <a
                         href="https://console.skilldeck.net/signup"
+                        target="_blank" rel="nofollow"
                         className="inline-flex items-center justify-center bg-[linear-gradient(125deg,rgba(92,63,250,1)_0%,rgba(203,59,149,1)_48%,rgba(254,106,27,1)_100%)] text-white px-8 py-3 lg:py-4 rounded-lg text-base font-semibold transition hover:opacity-95 shadow-md shadow-brand-primary/25"
                     >
                         <Zap className="w-5 h-5 mr-2" />

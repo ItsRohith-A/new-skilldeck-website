@@ -39,7 +39,7 @@ const MarketPlaceCta = () => {
                         {/* CTA Button */}
                         <div className="shrink-0">
                             <a
-                                href="https://console.skilldeck.net/signup"
+                                href="https://console.skilldeck.net/signup" rel="nofollow" target="_blank"
                                 className="relative z-20 inline-flex items-center justify-center px-6 py-3 bg-[linear-gradient(125deg,rgba(92,63,250,1)_0%,rgba(203,59,149,1)_48%,rgba(254,106,27,1)_100%)] hover:brightness-110 body-small font-semibold text-white rounded-xl shadow-lg shadow-blue-500/20 transition-all duration-200 hover:-translate-y-0.5 lg:mr-14"
                             >
                                 Register Now Free

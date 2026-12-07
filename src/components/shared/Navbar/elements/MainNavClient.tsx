@@ -254,6 +254,7 @@ function MainNav({ isHidden, servicesCategories = [] }: Props) {
                                     as="a"
                                     href="https://console.skilldeck.net/signup"
                                     rel="nofollow"
+                                    target="_blank"
                                     variant="primary"
                                     size="sm"
                                     className="flex items-center gap-2 rounded-full"
