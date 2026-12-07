@@ -268,9 +268,10 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
                 {/* Footer CTA */}
                 <div className="px-4 py-4 bg-gray-50 border-t border-gray-200">
                     <Button
-                        as={Link}
-                        href="/register"
+                        as="a"
+                        href="https://console.skilldeck.net/signup"
                         onClick={closeMenu}
+                        target="_blank"
                         variant="primary"
                         size="md"
                         className="w-full flex items-center justify-center gap-2"

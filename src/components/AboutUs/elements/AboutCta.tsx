@@ -10,12 +10,13 @@ export default function AboutCta() {
                         Join thousands of training institutes already using Skilldeck to automate their operations.
                     </p>
                     <div className="flex flex-col sm:flex-row justify-center gap-4">
-                        <Link
-                            href="/register"
+                        <a
+                            href="https://console.skilldeck.net/signup"
+                            target="_blank" rel="nofollow"
                             className="inline-flex items-center justify-center bg-white text-brand-primary px-8 py-3 lg:py-4 rounded-lg text-base font-semibold transition hover:bg-gray-50 shadow-md"
                         >
                             Start Free Trial
-                        </Link>
+                        </a>
                         <Link
                             href="/contact-us"
                             className="inline-flex items-center justify-center border border-white/30 text-white px-8 py-3 lg:py-4 rounded-lg text-base font-semibold transition hover:bg-white/10"

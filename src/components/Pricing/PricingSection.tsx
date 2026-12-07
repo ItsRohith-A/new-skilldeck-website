@@ -127,9 +127,8 @@ export default function PricingSection({ onToggleNavbar, plans: initialPlans, sh
         const plan = plans.find(p => p.id === planId);
 
 
-        // Redirect to registration page with selection
-        // window.location.href = `/register?plan=${planId}&interval=${billingInterval}`;
-        window.location.href = `/register`;
+        // Redirect to registration page
+        window.location.href = `https://console.skilldeck.net/signup`;
 
     };
 

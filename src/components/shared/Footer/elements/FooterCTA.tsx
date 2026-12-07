@@ -50,16 +50,17 @@ const FooterCTA = () => {
                             </div>
 
                             <div className="flex flex-col gap-3 lg:items-end">
-                                <Link
-                                    href="/register"
+                                <a
+                                    href="https://console.skilldeck.net/signup"
                                     rel="nofollow"
+                                    target="_blank"
                                     className="group relative inline-flex h-14 w-full items-center justify-center gap-2 overflow-hidden rounded-2xl bg-brand-gradient px-8 text-base font-semibold text-white shadow-[0_10px_30px_-8px_rgba(92,63,250,0.55)] transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary sm:w-auto"
                                 >
                                     {/* Sheen that sweeps across on hover */}
                                     <span aria-hidden="true" className="absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-white/25 opacity-0 transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100 motion-reduce:hidden" />
                                     Start free trial
                                     <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
-                                </Link>
+                                </a>
                                 <button
                                     type="button"
                                     onClick={() => openModal({

@@ -137,14 +137,14 @@ export default function NoPartnersPromo({
                     </ul>
 
                     <div className="flex flex-wrap items-center gap-3 mt-auto pt-2">
-                        <Link
-                            href="/register"
+                        <a
+                            href="https://console.skilldeck.net/signup" target="_blank"
                             rel="nofollow"
                             className="inline-flex items-center justify-center gap-1.5 h-10 px-5 rounded-xl bg-white text-xs font-bold text-brand-dark hover:bg-white/90 transition-colors"
                         >
                             List your schedules
                             <ArrowRight className="w-3.5 h-3.5" />
-                        </Link>
+                        </a>
                         <span className="text-[11px] text-white/60">No listing fee to start</span>
                     </div>
                 </div>
