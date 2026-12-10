@@ -3,8 +3,9 @@ import MainNav from "@/components/shared/Navbar";
 import Link from "next/link";
 import { FileText } from "lucide-react";
 import type { Metadata } from 'next';
+import { withStaticPageSeo } from '../../lib/staticPageSeo';
 
-export const metadata: Metadata = {
+const pageMetadata: Metadata = {
     title: "Terms of Service | SkillDeck",
     description: "Read our terms of service and conditions for using SkillDeck products and services.",
     robots: {
@@ -160,4 +161,9 @@ export default function TermsOfServicePage() {
             <Footer />
         </div>
     );
+}
+
+/** SEO set in the CMS (Page SEO > Meta Tags, custom pages) replaces the fields above. */
+export function generateMetadata(): Promise<Metadata> {
+    return withStaticPageSeo('/terms-of-service', pageMetadata);
 }

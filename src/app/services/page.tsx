@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { withStaticPageSeo } from "../../lib/staticPageSeo";
 import MainNav from "@/components/shared/Navbar";
 import Footer from "@/components/shared/Footer";
 import ServicesGrid from "@/components/Home/elements/ServicesGrid";
@@ -7,7 +8,7 @@ import { getAllServices } from "@/lib/services";
 import { getAllPatterns } from "@/lib/patterns";
 import { env } from "@/lib/env";
 
-export const metadata: Metadata = {
+const pageMetadata: Metadata = {
     title: "Services | SkillDeck",
     description:
         "Every SkillDeck service for training institutes — LMS, CRM, CMS, marketing automation, webchat, ecommerce and more, in one place.",
@@ -110,4 +111,9 @@ export default async function ServicesIndexPage() {
             <Footer />
         </div>
     );
+}
+
+/** SEO set in the CMS (Page SEO > Meta Tags, custom pages) replaces the fields above. */
+export function generateMetadata(): Promise<Metadata> {
+    return withStaticPageSeo("/services", pageMetadata);
 }

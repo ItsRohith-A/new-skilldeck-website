@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { withStaticPageSeo } from "../../lib/staticPageSeo";
 import MainNav from "@/components/shared/Navbar";
 import Footer from "@/components/shared/Footer";
 import TemplatesWrapper from "@/components/Templates/TemplatesWrapper";
 import { websiteTemplates } from "@/lib/templates";
 import { env } from "@/lib/env";
 
-export const metadata: Metadata = {
+const pageMetadata: Metadata = {
     title: "Website Templates for Institutes & Businesses | SkillDeck",
     description:
         "Browse live SkillDeck website templates — coaching, training, agency and retail layouts, plus the ThemePulse dynamic theme. Pick one, we brand it, you go live.",
@@ -115,4 +116,9 @@ export default function TemplatesPage() {
             <Footer />
         </>
     );
+}
+
+/** SEO set in the CMS (Page SEO > Meta Tags, custom pages) replaces the fields above. */
+export function generateMetadata(): Promise<Metadata> {
+    return withStaticPageSeo("/web-templates", pageMetadata);
 }

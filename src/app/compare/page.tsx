@@ -1,11 +1,12 @@
 import { Suspense } from "react";
 import { Metadata } from "next";
+import { withStaticPageSeo } from "../../lib/staticPageSeo";
 import MainNav from "@/components/shared/Navbar";
 import Footer from "@/components/shared/Footer";
 import CompareRoot from "@/components/compare/CompareRoot";
 import CompareSkeleton from "@/components/compare/CompareSkeleton";
 
-export const metadata: Metadata = {
+const pageMetadata: Metadata = {
     title: "Compare Programmes | SkillDeck",
     description:
         "Put up to four training programmes side by side — fees, cost per week of instruction, curriculum depth, commitment and delivery.",
@@ -31,4 +32,9 @@ export default function ComparePage() {
             <Footer />
         </div>
     );
+}
+
+/** SEO set in the CMS (Page SEO > Meta Tags, custom pages) replaces the fields above. */
+export function generateMetadata(): Promise<Metadata> {
+    return withStaticPageSeo("/compare", pageMetadata);
 }

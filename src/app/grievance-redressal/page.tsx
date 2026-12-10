@@ -3,8 +3,9 @@ import MainNav from "@/components/shared/Navbar";
 import { ShieldAlert } from "lucide-react";
 import Link from "next/link";
 import type { Metadata } from 'next';
+import { withStaticPageSeo } from '../../lib/staticPageSeo';
 
-export const metadata: Metadata = {
+const pageMetadata: Metadata = {
     title: "Grievance Redressal | SkillDeck",
     description: "How to raise a complaint with SkillDeck, who handles it, and the timelines we work to.",
     robots: {
@@ -186,4 +187,9 @@ export default function GrievanceRedressalPage() {
             <Footer />
         </div>
     );
+}
+
+/** SEO set in the CMS (Page SEO > Meta Tags, custom pages) replaces the fields above. */
+export function generateMetadata(): Promise<Metadata> {
+    return withStaticPageSeo('/grievance-redressal', pageMetadata);
 }

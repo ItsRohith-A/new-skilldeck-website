@@ -4,6 +4,7 @@ import Navbar from "@/components/shared/Navbar";
 import { fetchAggregatedBlogs, fetchBlogs, fetchCategories } from "@/lib/blogs";
 import { env } from "@/lib/env";
 import { Metadata } from 'next';
+import { withStaticPageSeo } from '../../lib/staticPageSeo';
 import { Suspense } from 'react';
 
 import BlogGridSkeleton from "@/components/Blogs/CategoryAndBlogsListing/elements/BlogGridSkeleton";
@@ -17,7 +18,7 @@ export const revalidate = false; // Pure On-Demand ISR: cached permanently on Ed
 
 const baseUrl = env.NEXT_PUBLIC_SITE_URL || 'https://skilldeck.net';
 
-export const metadata: Metadata = {
+const pageMetadata: Metadata = {
     title: "Blog | SkillDeck",
     description: "Latest insights, tutorials, and updates from the SkillDeck team.",
     robots: {
@@ -68,4 +69,9 @@ export default async function BlogPage() {
             <Footer />
         </>
     );
+}
+
+/** SEO set in the CMS (Page SEO > Meta Tags, custom pages) replaces the fields above. */
+export function generateMetadata(): Promise<Metadata> {
+    return withStaticPageSeo('/blog', pageMetadata);
 }

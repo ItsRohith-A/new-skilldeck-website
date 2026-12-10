@@ -5,8 +5,9 @@ import { fetchPlans } from "@/lib/plans";
 import { getPartnerLogos } from "@/lib/partners";
 import { getAllServices } from "@/lib/services";
 import type { Metadata } from "next";
+import { withStaticPageSeo } from "../lib/staticPageSeo";
 
-export const metadata: Metadata = {
+const pageMetadata: Metadata = {
     title: "Training Business Operating System | LMS | CMS | CRM | 100+ Features",
     description: "Skilldeck is an all-in-one training business platform combining LMS, CRM, CMS, cloud storage, website, marketing, SEO, sales, events, and more. Reduce technology costs and scale faster.",
     robots: {
@@ -158,4 +159,9 @@ export default async function Page() {
             <Footer />
         </>
     );
+}
+
+/** SEO set in the CMS (Page SEO > Meta Tags, custom pages) replaces the fields above. */
+export function generateMetadata(): Promise<Metadata> {
+    return withStaticPageSeo("/", pageMetadata);
 }

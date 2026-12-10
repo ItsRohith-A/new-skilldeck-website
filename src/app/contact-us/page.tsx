@@ -4,8 +4,9 @@ import ContactHero from "@/components/ContactUs/elements/ContactHero";
 import ContactMethods from "@/components/ContactUs/elements/ContactMethods";
 import ContactFormSection from "@/components/ContactUs/elements/ContactFormSection";
 import type { Metadata } from 'next';
+import { withStaticPageSeo } from '../../lib/staticPageSeo';
 
-export const metadata: Metadata = {
+const pageMetadata: Metadata = {
     title: "Contact Us | SkillDeck",
     description: "Get in touch with SkillDeck team. Sales, support, and office locations.",
     robots: {
@@ -34,4 +35,9 @@ export default function ContactPage() {
             <Footer />
         </div>
     );
+}
+
+/** SEO set in the CMS (Page SEO > Meta Tags, custom pages) replaces the fields above. */
+export function generateMetadata(): Promise<Metadata> {
+    return withStaticPageSeo('/contact-us', pageMetadata);
 }

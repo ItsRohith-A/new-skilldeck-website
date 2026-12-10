@@ -2,10 +2,11 @@ import Link from "next/link";
 import MainNav from "@/components/shared/Navbar";
 import Footer from "@/components/shared/Footer";
 import type { Metadata } from "next";
+import { withStaticPageSeo } from "../../lib/staticPageSeo";
 import { getAllServices } from "@/lib/services";
 import { getAllPatterns } from "@/lib/patterns";
 
-export const metadata: Metadata = {
+const pageMetadata: Metadata = {
     title: "HTML Sitemap | SkillDeck",
     robots: { index: true, follow: true },
     alternates: { canonical: "/sitemap-html" },
@@ -117,4 +118,9 @@ export default async function SitemapPage() {
             <Footer />
         </div>
     );
+}
+
+/** SEO set in the CMS (Page SEO > Meta Tags, custom pages) replaces the fields above. */
+export function generateMetadata(): Promise<Metadata> {
+    return withStaticPageSeo("/sitemap-html", pageMetadata);
 }

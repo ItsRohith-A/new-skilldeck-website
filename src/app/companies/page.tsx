@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { withStaticPageSeo } from "../../lib/staticPageSeo";
 import CompaniesHero from "@/components/companies/CompaniesHero";
 import CompanyDirectory from "@/components/companies/CompanyDirectory";
 import SponsoredCarousel from "@/components/companies/SponsoredCarousel";
@@ -12,7 +14,7 @@ import { Suspense } from "react";
 
 export const dynamic = 'force-dynamic';
 
-export const metadata = {
+const pageMetadata: Metadata = {
     title: "Training Companies | SkillDeck",
     description: "Discover top training companies and their courses on SkillDeck - Your trusted training aggregator platform.",
     robots: {
@@ -173,4 +175,9 @@ export default async function CompaniesPage({ searchParams }: CompaniesPageProps
             <Footer />
         </div>
     );
+}
+
+/** SEO set in the CMS (Page SEO > Meta Tags, custom pages) replaces the fields above. */
+export function generateMetadata(): Promise<Metadata> {
+    return withStaticPageSeo("/companies", pageMetadata);
 }

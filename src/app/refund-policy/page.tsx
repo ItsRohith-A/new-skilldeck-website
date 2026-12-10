@@ -3,8 +3,9 @@ import MainNav from "@/components/shared/Navbar";
 import { ReceiptText } from "lucide-react";
 import Link from "next/link";
 import type { Metadata } from 'next';
+import { withStaticPageSeo } from '../../lib/staticPageSeo';
 
-export const metadata: Metadata = {
+const pageMetadata: Metadata = {
     title: "Refund & Cancellation Policy | SkillDeck",
     description: "How SkillDeck subscriptions are cancelled, when refunds apply, and how to request one.",
     robots: {
@@ -139,4 +140,9 @@ export default function RefundPolicyPage() {
             <Footer />
         </div>
     );
+}
+
+/** SEO set in the CMS (Page SEO > Meta Tags, custom pages) replaces the fields above. */
+export function generateMetadata(): Promise<Metadata> {
+    return withStaticPageSeo('/refund-policy', pageMetadata);
 }
