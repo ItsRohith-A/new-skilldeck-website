@@ -11,12 +11,13 @@ import { getCourseImageMap } from "@/lib/courses";
 import type { Schedule } from "@/types/schedules";
 import { Calendar } from "lucide-react";
 import type { Metadata } from "next";
+import { withStaticPageSeo } from "../../../lib/staticPageSeo";
 import { cookies } from "next/headers";
 import Link from "next/link";
 
 export const dynamic = "force-dynamic"; // URL-driven filters — always fresh SSR
 
-export const metadata: Metadata = {
+const pageMetadata: Metadata = {
     title: "Training Schedules | SkillDeck",
     description: "Browse training schedules from top providers. Filter by delivery type, batch, timing and month.",
     robots: { index: true, follow: true },
@@ -261,4 +262,9 @@ export default async function SchedulesPage({ searchParams }: Props) {
             </div>
         </CompareProvider>
     );
+}
+
+/** SEO set in the CMS (Page SEO > Meta Tags, custom pages) replaces the fields above. */
+export function generateMetadata(): Promise<Metadata> {
+    return withStaticPageSeo("/companies/schedules", pageMetadata);
 }

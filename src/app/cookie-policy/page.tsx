@@ -2,8 +2,9 @@ import Footer from "@/components/shared/Footer";
 import MainNav from "@/components/shared/Navbar";
 import { Cookie } from "lucide-react";
 import type { Metadata } from 'next';
+import { withStaticPageSeo } from '../../lib/staticPageSeo';
 
-export const metadata: Metadata = {
+const pageMetadata: Metadata = {
     title: "Cookie Policy | SkillDeck",
     description: "Learn about how SkillDeck uses cookies and tracking technologies.",
     robots: {
@@ -114,4 +115,9 @@ export default function CookiePolicyPage() {
             <Footer />
         </div>
     );
+}
+
+/** SEO set in the CMS (Page SEO > Meta Tags, custom pages) replaces the fields above. */
+export function generateMetadata(): Promise<Metadata> {
+    return withStaticPageSeo('/cookie-policy', pageMetadata);
 }

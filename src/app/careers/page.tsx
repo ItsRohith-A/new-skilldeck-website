@@ -6,8 +6,9 @@ import CareersValues from "@/components/Careers/elements/CareersValues";
 import CareersJourney from "@/components/Careers/elements/CareersJourney";
 import CareersCta from "@/components/Careers/elements/CareersCta";
 import type { Metadata } from 'next';
+import { withStaticPageSeo } from '../../lib/staticPageSeo';
 
-export const metadata: Metadata = {
+const pageMetadata: Metadata = {
     title: "Careers | SkillDeck",
     description: "Join the SkillDeck team and help build the future of Ed-Tech.",
     robots: {
@@ -40,4 +41,9 @@ export default function CareersPage() {
             <Footer />
         </div>
     );
+}
+
+/** SEO set in the CMS (Page SEO > Meta Tags, custom pages) replaces the fields above. */
+export function generateMetadata(): Promise<Metadata> {
+    return withStaticPageSeo('/careers', pageMetadata);
 }

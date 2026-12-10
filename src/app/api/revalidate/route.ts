@@ -177,6 +177,9 @@ export async function POST(request: NextRequest) {
         revalidateTag('footer', 'max');
         revalidatePath('/', 'layout');
         purgeUrls.push(`${SITE_URL}/*`);
+    } else if (type === 'seo-page' || type === 'seo-pages') {
+        // A custom page's SEO changed in the CMS (Page SEO > Meta Tags): pages that read it re-render.
+        revalidateTag('seo-pages', 'max');
     } else if (type === 'all') {
         revalidatePath('/', 'layout');
         purgeUrls.push(`${SITE_URL}/*`);

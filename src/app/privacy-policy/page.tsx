@@ -2,8 +2,9 @@ import Footer from "@/components/shared/Footer";
 import MainNav from "@/components/shared/Navbar";
 import { Shield } from "lucide-react";
 import type { Metadata } from 'next';
+import { withStaticPageSeo } from '../../lib/staticPageSeo';
 
-export const metadata: Metadata = {
+const pageMetadata: Metadata = {
     title: "Privacy Policy | SkillDeck",
     description: "Read our privacy policy to understand how we collect, use, and protect your personal data.",
     robots: {
@@ -215,4 +216,9 @@ export default function PrivacyPolicyPage() {
             <Footer />
         </div>
     );
+}
+
+/** SEO set in the CMS (Page SEO > Meta Tags, custom pages) replaces the fields above. */
+export function generateMetadata(): Promise<Metadata> {
+    return withStaticPageSeo('/privacy-policy', pageMetadata);
 }

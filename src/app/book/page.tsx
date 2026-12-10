@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withStaticPageSeo } from "../../lib/staticPageSeo";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowRight, CalendarCheck2, Clock, Video } from "lucide-react";
@@ -7,7 +8,7 @@ import Footer from "@/components/shared/Footer";
 import type { PublicEventType } from "@/components/Booking/BookingFlow";
 import { fetchFromBackend } from "@/lib/apiProxy";
 
-export const metadata: Metadata = {
+const pageMetadata: Metadata = {
   title: "Book a meeting | SkillDeck",
   description: "Pick a time for a demo, a consultation or a call with our team.",
   alternates: { canonical: "/book" },
@@ -137,4 +138,9 @@ export default async function BookIndexPage({ searchParams }: { searchParams: Pr
       <Footer />
     </div>
   );
+}
+
+/** SEO set in the CMS (Page SEO > Meta Tags, custom pages) replaces the fields above. */
+export function generateMetadata(): Promise<Metadata> {
+    return withStaticPageSeo("/book", pageMetadata);
 }

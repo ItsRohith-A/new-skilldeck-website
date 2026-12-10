@@ -4,8 +4,9 @@ import MainNav from "@/components/shared/Navbar";
 import Footer from "@/components/shared/Footer";
 import { env } from "@/lib/env";
 import type { Metadata } from 'next';
+import { withStaticPageSeo } from '../../lib/staticPageSeo';
 
-export const metadata: Metadata = {
+const pageMetadata: Metadata = {
     title: "Pricing Plans | SkillDeck",
     description: "Choose the perfect plan for your training business. Start with a 14-day free trial.",
     robots: {
@@ -77,4 +78,9 @@ export default async function PricingPage() {
             <Footer />
         </>
     );
+}
+
+/** SEO set in the CMS (Page SEO > Meta Tags, custom pages) replaces the fields above. */
+export function generateMetadata(): Promise<Metadata> {
+    return withStaticPageSeo('/pricing', pageMetadata);
 }
