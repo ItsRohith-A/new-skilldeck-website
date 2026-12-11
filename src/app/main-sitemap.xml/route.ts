@@ -1,4 +1,4 @@
-import { getAllPatterns } from "@/lib/patterns";
+import { getIndexablePatterns } from "@/lib/patterns";
 import { getAllServices } from "@/lib/services";
 import { urlsetXml, xmlResponse } from "@/lib/sitemap";
 
@@ -42,7 +42,8 @@ export async function GET(): Promise<Response> {
   // sitemap, so nothing told Google the destinations still existed.
   let patternRoutes: string[] = [];
   try {
-    const patterns = await getAllPatterns();
+    // Patterns set to noindex / nofollow in their SEO are left out.
+    const patterns = await getIndexablePatterns();
     patternRoutes = patterns.map((pattern) => "/info/" + pattern.slug);
   } catch (error) {
     console.error("Error fetching patterns for main sitemap", error);

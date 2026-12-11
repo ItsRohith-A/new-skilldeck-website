@@ -97,3 +97,38 @@ export const getPatternsForService = cache(async (serviceSlug: string): Promise<
         return [];
     }
 });
+
+/** Patterns fetched at once when checking robots for the sitemap (one request each). */
+const ROBOTS_BATCH = 5;
+
+/** Whether a pattern's own SEO lets it be indexed. Unknown (failed lookup) counts as indexable. */
+async function isIndexablePattern(slug: string): Promise<boolean> {
+    try {
+        // Same request and tag as the /info page, so the sitemap reuses its cached copy.
+        const res = await fetchFromBackend(`/patterns/${slug}`, {
+            next: { tags: [`pattern-${slug}`] },
+        });
+        if (!res.ok) return true;
+        const data = await res.json();
+        const robots = String(data?.seo?.metaRobots || "").toLowerCase();
+        return !robots.includes("noindex") && !robots.includes("nofollow");
+    } catch {
+        return true;
+    }
+}
+
+/**
+ * The patterns to list in the sitemap: every published pattern except those whose SEO is set
+ * to noindex or nofollow. The pattern list has no robots field, so each one is checked on its
+ * own record, which the /info page reads too.
+ */
+export const getIndexablePatterns = cache(async (): Promise<PatternSummary[]> => {
+    const patterns = await getAllPatterns();
+    const indexable: PatternSummary[] = [];
+    for (let i = 0; i < patterns.length; i += ROBOTS_BATCH) {
+        const batch = patterns.slice(i, i + ROBOTS_BATCH);
+        const flags = await Promise.all(batch.map((p) => isIndexablePattern(p.slug)));
+        indexable.push(...batch.filter((_, j) => flags[j]));
+    }
+    return indexable;
+});
